@@ -35,9 +35,15 @@ Currently, Wireshark can open .dcf file directly.
 
 ## 2.1. CUBX File
 .cubx file is the capture file format used by Ubiqua Protocol Analyzer. There is a Wireshark plugin which can be used to decode .cubx file in Wireshark. Below is the steps of using this plugin:  
-1. Download Wireshark 3.2.5 of newer version from [Wireshark download page](https://www.wireshark.org/#download), then install it.
-2. Download [Wireshark cubx plugin](files/ZB-Zigbee-Tools-Wireshark/cubx.rar), copy the DLL file to the plugin directory of your Wireshark installation. e.g. `C:\Program Files\Wireshark\plugins\3.2\wiretap`.
-3. Start Wireshark and you can open the .cubx file with it.
+1. Download Wireshark 3.2.5 or 3.4.5 (Currently, only provided for these two version) from [Wireshark download page](https://www.wireshark.org/#download), then install it.
+2. Download [Wireshark cubx plugin](files/ZB-Zigbee-Tools-Wireshark/cubx.rar).
+   - version 3.4.5:
+      - Put cubx.dll at Wireshark\plugins\3.4\wiretap
+      - Put usniffer.dll at Wireshark\plugins\3.4\epan
+   - version 3.2.5:
+     - Put cubx.dll at Wireshark\plugins\3.2\wiretap
+     - Put usniffer.dll at Wireshark\plugins\3.2\epan
+3. Start Wireshark as administrator, and you can open the .cubx file with it. The reason why it needs to be opened with administrator is that the plugins will extract the keys from the cubx file and store them in user's config.
 
 ## 2.2. ISD File
 ISD file is not supported by Wireshark right now, but it's possible to write a Wireshark plugin to support it.
