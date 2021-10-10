@@ -1,6 +1,5 @@
 <h1 align="center">Homekit over OpenThread on EFR32</h1>
-
-******
+<br>
 
 <details>
 <summary><font size=3>Table of Contents</font> 

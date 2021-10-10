@@ -1,6 +1,4 @@
 <h1 align="center">OpenThread</h1>
-
-******
 <br>
 
 
