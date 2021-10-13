@@ -67,8 +67,6 @@ Please refer to https://www.raspberrypi.com/documentation/computers/configuratio
         static ip_address=192.168.44.1/24
         static ip6_address=fd11:44::1/64
         nohook wpa_supplicant
-    noipv6
-    noipv6rs
    ```
 
 3. Enable IP forwarding.  
