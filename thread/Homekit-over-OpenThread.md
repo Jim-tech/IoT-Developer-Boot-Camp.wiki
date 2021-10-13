@@ -93,6 +93,7 @@ Please refer to https://www.raspberrypi.com/documentation/computers/configuratio
     enable-ra
     dhcp-range=fd11:44::1000, fd11:44::fc00, 64, 24h   
    ```
+   In this step, the port of `dnsmasq` is changed from the default value `53` to `5353`. This is to avoid the failure of the OTBR installation as that will install `bind9` service which is also using the port `53`.
 
 5. Configure the AP software.  
    Run the following command to ensure the WiFi radio is not blocked by Raspberry Pi.
@@ -146,6 +147,20 @@ Please refer to https://openthread.io/guides/border-router/build.md for the deta
 3. Compile and install OTBR. As we have already set up the WiFi AP, no need to install network manager here.
    ```
    NETWORK_MANAGER=0 ./script/setup
+   ```
+
+4. Disable the `bind9` service.
+   ```
+   sudo systemctl stop bind9.service
+   sudo systemctl disable bind9.service
+   ```
+5. Change the port of `dnsmasq` to default. Run command `sudo vim /etc/dnsmasq.conf`, **comment** or **delete** the following line.
+   ```
+   port=5353
+   ```
+   Then restart the dnsmasq service.
+   ```
+   sudo systemctl restart dnsmasq.service
    ```
 
 # Build the RCP
