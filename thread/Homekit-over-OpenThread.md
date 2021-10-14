@@ -80,7 +80,6 @@ Please refer to https://www.raspberrypi.com/documentation/computers/configuratio
 4. Config DHCP and DNS services.  
    Run command `sudo mv /etc/dnsmasq.conf /etc/dnsmasq.conf.orig` to backup the original config file, then run command `sudo vim /etc/dnsmasq.conf` to create a new config file and add the following content to it.  
    ```
-    port=5353
     interface=wlan0 # Listening interface
     dhcp-range=192.168.44.100,192.168.44.200,255.255.255.0,24h
                     # Pool of IP addresses served via DHCP
@@ -91,7 +90,6 @@ Please refer to https://www.raspberrypi.com/documentation/computers/configuratio
     enable-ra
     dhcp-range=fd11:44::1000, fd11:44::fc00, 64, 24h   
    ```
-   In this step, the port of `dnsmasq` is changed from the default value `53` to `5353`. This is to avoid the failure of the OTBR installation as that will install `bind9` service which is also using the port `53`.
 
 5. Configure the AP software.  
    Run the following command to ensure the WiFi radio is not blocked by Raspberry Pi.
@@ -130,7 +128,14 @@ Please refer to https://www.raspberrypi.com/documentation/computers/configuratio
    - Make sure you can access the internet when you connect to the WiFi AP.
    
 # Setup the OpenThread Border Router
-Please refer to https://openthread.io/guides/border-router/build.md for the detailed steps. As a summary, the brief steps are listed below:  
+Please refer to https://openthread.io/guides/border-router/build.md for the detailed steps. 
+
+**!!Important:**as the bind9 service will be installed when you install the otbr, and the bind9 service has some conflict with the dnsmasq service. Here we need to stop the dnsmasq service first, then restart that after otbr installation complete.
+```
+sudo systemctl stop dnsmasq.service
+```
+
+As a summary, the brief steps are listed below:  
 
 1. Clone the OTBR repository:  
    ```
@@ -152,13 +157,10 @@ Please refer to https://openthread.io/guides/border-router/build.md for the deta
    sudo systemctl stop bind9.service
    sudo systemctl disable bind9.service
    ```
-5. Change the port of `dnsmasq` to default. Run command `sudo vim /etc/dnsmasq.conf`, **comment** or **delete** the following line.
-   ```
-   port=5353
-   ```
+5. Start `dnsmasq`.
    Then restart the dnsmasq service.
    ```
-   sudo systemctl restart dnsmasq.service
+   sudo systemctl start dnsmasq.service
    ```
 
 # Build the RCP
